@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Trắc nghiệm Tích vô hướng | 30 câu lý thuyết & bài tập</title>
+    <!-- MathJax 3 (hiển thị LaTeX chuẩn) -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f2f5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header & thông tin */
+        .quiz-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1.8rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .quiz-header h1 {
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+
+        .score-box {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn-reset {
+            background: #ffc107;
+            border: none;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e2a3e;
+        }
+
+        .btn-reset:hover {
+            background: #ffb300;
+            transform: scale(0.97);
+        }
+
+        /* lưới câu hỏi */
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 1.4rem 1.8rem;
+            transition: all 0.1s;
+            border-left: 8px solid #2a5298;
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .badge {
+            background: #e9ecef;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-theory {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .badge-easy { background: #d1e7dd; color: #0a3622; }
+        .badge-medium { background: #fff3cd; color: #997404; }
+        .badge-hard { background: #f8d7da; color: #b02a37; }
+
+        .question-text {
+            font-size: 1rem;
+            margin: 0.7rem 0 1rem 0;
+            background: #f8fafc;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.6rem 1rem;
+            border-radius: 1.2rem;
+            background: #f9f9ff;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2a5298;
+            cursor: pointer;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* phản hồi đúng/sai */
+        .option.correct-highlight {
+            background: #c8e6d9;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 1px #2e7d32;
+        }
+
+        .option.wrong-highlight {
+            background: #ffdede;
+            border-color: #c62828;
+            box-shadow: 0 0 0 1px #c62828;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            background: #f1f5f9;
+            border-left: 5px solid #2a5298;
+            font-size: 0.9rem;
+        }
+
+        .feedback-correct {
+            background: #e0f2e9;
+            border-left-color: #2e7d32;
+        }
+
+        .feedback-wrong {
+            background: #ffe6e5;
+            border-left-color: #c62828;
+        }
+
+        .feedback p {
+            margin: 0.3rem 0;
+        }
+
+        .explanation {
+            margin-top: 6px;
+            color: #2d3e50;
+        }
+
+        .tip {
+            margin-top: 8px;
+            font-style: italic;
+            color: #1e3c72;
+            background: #e6f4ff;
+            padding: 6px 10px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: #5e6f8d;
+        }
+
+        @media (max-width: 700px) {
+            .question-card {
+                padding: 1rem;
+            }
+            .quiz-header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="quiz-header">
+        <h1>📐 TÍCH VÔ HƯỚNG CỦA HAI VECTƠ
+            <span style="font-size:0.9rem;">🧠 30 câu | 10 lý thuyết + 20 bài tập</span>
+        </h1>
+        <div class="stats">
+            <div class="score-box">✅ Điểm số: <span id="scoreCount">0</span> / <span id="totalCount">30</span></div>
+            <button class="btn-reset" id="resetAllBtn">⟳ Làm lại tất cả</button>
+        </div>
+        <p style="margin-top: 12px; opacity:0.9;">🔍 Chọn đáp án → xanh (đúng) / đỏ (sai) + hiện đáp án, giải thích & mẹo nhanh. Công thức MathJax hỗ trợ tối đa.</p>
+    </div>
+
+    <div id="questionsContainer" class="questions-grid"></div>
+    <footer>📖 Chủ đề: Tích vô hướng (Dot product) – Định nghĩa, tính chất, góc giữa hai vectơ, điều kiện vuông góc, hình chiếu.</footer>
+</div>
+
+<script>
+    // ---------- DỮ LIỆU 30 CÂU (10 lý thuyết + 20 bài tập: 5 dễ,10 tb,5 khó) ----------
+    const questionsData = [
+        // ========= LÝ THUYẾT (10 câu) =========
+        { id:0, type:"theory", difficulty:"easy", text:"Tích vô hướng của hai vectơ \(\vec{a}\) và \(\vec{b}\) được định nghĩa là:", options:["\(|\vec{a}| \cdot |\vec{b}| \cdot \cos(\theta)\)","\(|\vec{a}| \cdot |\vec{b}| \cdot \sin(\theta)\)","\(|\vec{a}| + |\vec{b}|\)","\(|\vec{a}|^2 + |\vec{b}|^2\)"], correct:0, explanation:"Tích vô hướng: \(\vec{a} \cdot \vec{b} = |\vec{a}| |\vec{b}| \cos\theta\), với \(\theta\) là góc giữa hai vectơ.", tip:"💡 Dùng công thức \(\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta\)." },
+        { id:1, type:"theory", difficulty:"easy", text:"Hai vectơ vuông góc với nhau khi và chỉ khi:", options:["\(\vec{a}\cdot\vec{b} = 0\)","\(\vec{a}\cdot\vec{b} = 1\)","\(\vec{a}\cdot\vec{b} = |\vec{a}||\vec{b}|\)","\(\vec{a}\cdot\vec{b} = -|\vec{a}||\vec{b}|\)"], correct:0, explanation:"Điều kiện vuông góc: tích vô hướng bằng 0.", tip:"📐 Góc 90° → cos90°=0 → tích vô hướng = 0." },
+        { id:2, type:"theory", difficulty:"easy", text:"Trong mặt phẳng tọa độ, cho \(\vec{a}=(x_1,y_1)\), \(\vec{b}=(x_2,y_2)\). Tích vô hướng \(\vec{a}\cdot\vec{b}\) bằng:", options:["\(x_1x_2 + y_1y_2\)","\(x_1y_2 + x_2y_1\)","\(x_1x_2 - y_1y_2\)","\(x_1y_1 + x_2y_2\)"], correct:0, explanation:"Biểu thức tọa độ: \(\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2\).", tip:"🔢 Nhân hoành với hoành, tung với tung rồi cộng." },
+        { id:3, type:"theory", difficulty:"medium", text:"Cho \(\vec{a}\) và \(\vec{b}\) khác vectơ không. Gọi \(\theta\) là góc giữa chúng. Khi đó \(\cos\theta\) được tính bằng:", options:["\(\frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}\)","\(\frac{|\vec{a}\cdot\vec{b}|}{|\vec{a}||\vec{b}|}\)","\(\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|+|\vec{b}|}\)","\(\frac{|\vec{a}||\vec{b}|}{\vec{a}\cdot\vec{b}}\)"], correct:0, explanation:"Suy ra từ định nghĩa: \(\cos\theta = \frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}\).", tip:"🎯 Dùng để tính góc giữa hai vectơ." },
+        { id:4, type:"theory", difficulty:"medium", text:"Tích vô hướng có tính chất gì?", options:["Giao hoán: \(\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a}\)","Không giao hoán","Phân phối với phép cộng","Cả A và C đều đúng"], correct:3, explanation:"Tích vô hướng có tính giao hoán, phân phối với phép cộng, và kết hợp với số vô hướng.", tip:"📚 \(\vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a}\); \(\vec{a}\cdot(\vec{b}+\vec{c})=\vec{a}\cdot\vec{b}+\vec{a}\cdot\vec{c}\)." },
+        { id:5, type:"theory", difficulty:"medium", text:"Bình phương vô hướng của vectơ \(\vec{a}\) (tức \(\vec{a}\cdot\vec{a}\)) bằng:", options:["\(|\vec{a}|\)","\(|\vec{a}|^2\)","\(2|\vec{a}|\)","\(0\)"], correct:1, explanation:"\(\vec{a}\cdot\vec{a}=|\vec{a}|^2\cos0=|\vec{a}|^2\).", tip:"📏 Độ dài vectơ = căn bậc hai của bình phương vô hướng." },
+        { id:6, type:"theory", difficulty:"hard", text:"Cho hai vectơ \(\vec{a},\vec{b}\). Phát biểu nào sau đây đúng về hình chiếu của \(\vec{a}\) lên \(\vec{b}\)?", options:["Độ dài hình chiếu = \(\frac{|\vec{a}\cdot\vec{b}|}{|\vec{b}|}\)","Vectơ hình chiếu = \(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\vec{b}\)","Cả A và B đều đúng","Hình chiếu luôn bằng \(\vec{a}\)"], correct:2, explanation:"Độ dài hình chiếu = \(|\vec{a}|\cos\theta = \frac{|\vec{a}\cdot\vec{b}|}{|\vec{b}|}\). Vectơ hình chiếu = \(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\vec{b}\).", tip:"🔦 Hình chiếu có hướng, công thức quan trọng." },
+        { id:7, type:"theory", difficulty:"easy", text:"Tích vô hướng của hai vectơ cùng hướng và khác vectơ không là:", options:["\(|\vec{a}||\vec{b}|\)","\(-|\vec{a}||\vec{b}|\)","\(0\)","\(|\vec{a}|+|\vec{b}|\)"], correct:0, explanation:"\(\theta=0 \Rightarrow \cos0=1 \Rightarrow \vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\).", tip:"👉 Cùng hướng → tích vô hướng dương, lớn nhất." },
+        { id:8, type:"theory", difficulty:"hard", text:"Tích vô hướng \(\vec{a}\cdot\vec{b}\) bằng 0 khi:", options:["\(\vec{a}\) và \(\vec{b}\) vuông góc","\(\vec{a}\) hoặc \(\vec{b}\) bằng \(\vec{0}\)","Cả hai trường hợp trên","\(\vec{a}\) và \(\vec{b}\) ngược hướng"], correct:2, explanation:"Tích vô hướng bằng 0 khi hai vectơ vuông góc hoặc ít nhất một vectơ bằng không.", tip:"⚠️ Chú ý vectơ không vuông góc với mọi vectơ." },
+        { id:9, type:"theory", difficulty:"medium", text:"Công thức nào sau đây thể hiện bình phương độ dài của tổng hai vectơ?", options:["\(|\vec{a}+\vec{b}|^2 = |\vec{a}|^2+|\vec{b}|^2+2\vec{a}\cdot\vec{b}\)","\(|\vec{a}+\vec{b}|^2 = |\vec{a}|^2+|\vec{b}|^2-2\vec{a}\cdot\vec{b}\)","\(|\vec{a}+\vec{b}|^2 = |\vec{a}|^2+|\vec{b}|^2\)","\(|\vec{a}+\vec{b}|^2 = |\vec{a}|^2+|\vec{b}|^2+2|\vec{a}||\vec{b}|\)"], correct:0, explanation:"Khai triển: \((\vec{a}+\vec{b})\cdot(\vec{a}+\vec{b}) = |\vec{a}|^2+|\vec{b}|^2+2\vec{a}\cdot\vec{b}\).", tip:"📐 Tương tự hằng đẳng thức." },
+        
+        // ========= BÀI TẬP: DỄ (5 câu) =========
+        { id:10, type:"exercise", difficulty:"easy", text:"Cho \(\vec{a}=(2,3)\) và \(\vec{b}=(4,-1)\). Tính \(\vec{a}\cdot\vec{b}\).", options:["\(5\)","\(11\)","\(8\)","\(2\)"], correct:0, explanation:"\(2\cdot4 + 3\cdot(-1)=8-3=5\).", tip:"✍️ Nhân tọa độ tương ứng rồi cộng." },
+        { id:11, type:"exercise", difficulty:"easy", text:"Vectơ \(\vec{a}=(3,1)\) và \(\vec{b}=(1,-3)\). Kết luận nào đúng?", options:["\(\vec{a}\perp\vec{b}\)","\(\vec{a}\) cùng phương \(\vec{b}\)","\(\vec{a}\cdot\vec{b}=6\)","Góc giữa chúng là 60°"], correct:0, explanation:"\(\vec{a}\cdot\vec{b}=3\cdot1+1\cdot(-3)=0\) → vuông góc.", tip:"✨ Tích vô hướng = 0 → vuông góc." },
+        { id:12, type:"exercise", difficulty:"easy", text:"Tính \(|\vec{a}|\) biết \(\vec{a}=(3,4)\).", options:["\(5\)","\(7\)","\(25\)","\(12\)"], correct:0, explanation:"\(|\vec{a}|=\sqrt{3^2+4^2}=5\).", tip:"📏 Độ dài = căn bậc hai tổng bình phương." },
+        { id:13, type:"exercise", difficulty:"easy", text:"Cho \(\vec{a}\) có độ dài 2, \(\vec{b}\) có độ dài 3, góc giữa chúng là 60°. Tính \(\vec{a}\cdot\vec{b}\).", options:["\(3\)","\(6\)","\(3\sqrt{3}\)","\(0\)"], correct:0, explanation:"\(\vec{a}\cdot\vec{b}=2\cdot3\cdot\cos60°=6\cdot\frac12=3\).", tip:"🎯 Áp dụng định nghĩa." },
+        { id:14, type:"exercise", difficulty:"easy", text:"Hai vectơ \(\vec{u}=(-2,5)\) và \(\vec{v}=(k,2)\) vuông góc. Tìm k.", options:["\(5\)","\(-5\)","\(4\)","\(-4\)"], correct:0, explanation:"\(\vec{u}\cdot\vec{v}= -2k+10=0 \Rightarrow -2k=-10 \Rightarrow k=5\).", tip:"⚡ Đặt tích vô hướng bằng 0 giải k." },
+        
+        // ========= BÀI TẬP: TRUNG BÌNH (10 câu) =========
+        { id:15, type:"exercise", difficulty:"medium", text:"Cho \(\vec{a}=(1,-2,3)\), \(\vec{b}=(4,0,-1)\) trong không gian. Tính \(\vec{a}\cdot\vec{b}\).", options:["\(1\)","\(4-3=1\)","\(7\)","\(-1\)"], correct:0, explanation:"\(1\cdot4 + (-2)\cdot0 + 3\cdot(-1) = 4 + 0 -3 = 1\).", tip:"📌 Mở rộng trong không gian: nhân từng thành phần rồi cộng." },
+        { id:16, type:"exercise", difficulty:"medium", text:"Góc giữa hai vectơ \(\vec{a}=(1,0)\) và \(\vec{b}=(1,1)\) là:", options:["\(45^\circ\)","\(30^\circ\)","\(60^\circ\)","\(90^\circ\)"], correct:0, explanation:"\(\cos\theta = \frac{1\cdot1+0\cdot1}{\sqrt{1}\cdot\sqrt{2}}=\frac{1}{\sqrt{2}} \Rightarrow \theta=45^\circ\).", tip:"📐 Dùng công thức cos." },
+        { id:17, type:"exercise", difficulty:"medium", text:"Cho \(|\vec{a}|=3, |\vec{b}|=4, \vec{a}\cdot\vec{b}=6\). Tính góc giữa \(\vec{a}\) và \(\vec{b}\).", options:["\(60^\circ\)","\(30^\circ\)","\(45^\circ\)","\(120^\circ\)"], correct:0, explanation:"\(\cos\theta = \frac{6}{3\cdot4}=\frac{6}{12}=0,5 \Rightarrow \theta=60^\circ\).", tip:"🔢 \(\cos\theta = \frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}\)." },
+        { id:18, type:"exercise", difficulty:"medium", text:"Tìm m để \(\vec{a}=(2, m)\) và \(\vec{b}=(3, -1)\) vuông góc.", options:["\(6\)","\(-6\)","\(2\)","\(-2\)"], correct:0, explanation:"\(\vec{a}\cdot\vec{b}=2\cdot3+m\cdot(-1)=6-m=0 \Rightarrow m=6\).", tip:"✏️ Tích vô hướng = 0." },
+        { id:19, type:"exercise", difficulty:"medium", text:"Cho \(\vec{a}=2\vec{i}+3\vec{j}\) và \(\vec{b}=4\vec{i}-2\vec{j}\). Tính \(\vec{a}\cdot\vec{b}\).", options:["\(2\)","\(8\)","\(-2\)","\(10\)"], correct:0, explanation:"\(\vec{a}=(2,3), \vec{b}=(4,-2) \Rightarrow 2\cdot4+3\cdot(-2)=8-6=2\).", tip:"📌 Chú ý dạng \(\vec{i},\vec{j}\)." },
+        { id:20, type:"exercise", difficulty:"medium", text:"Cho \(\vec{a}\) và \(\vec{b}\) thỏa mãn \(|\vec{a}|=5, |\vec{b}|=5, \vec{a}\cdot\vec{b}=25\). Kết luận:", options:["\(\vec{a}\) cùng hướng \(\vec{b}\)","\(\vec{a}\) vuông góc \(\vec{b}\)","\(\vec{a}\) ngược hướng \(\vec{b}\)","Góc 60°"], correct:0, explanation:"\(\cos\theta = \frac{25}{25}=1 \Rightarrow \theta=0^\circ\) → cùng hướng.", tip:"💡 Tích vô hướng cực đại bằng tích độ dài." },
+        { id:21, type:"exercise", difficulty:"medium", text:"Tính \(|\vec{a}+\vec{b}|^2\) biết \(|\vec{a}|=2, |\vec{b}|=3, \vec{a}\cdot\vec{b}=2\).", options:["\(14\)","\(17\)","\(11\)","\(13\)"], correct:1, explanation:"\(4+9+2\cdot2=4+9+4=17\).", tip:"🔁 Hằng đẳng thức vectơ." },
+        { id:22, type:"exercise", difficulty:"medium", text:"Cho \(\vec{a}=(1,2)\), \(\vec{b}=(-2,1)\). Tìm góc giữa chúng.", options:["\(90^\circ\)","\(0^\circ\)","\(45^\circ\)","\(60^\circ\)"], correct:0, explanation:"\(\vec{a}\cdot\vec{b}=1\cdot(-2)+2\cdot1=0\) → vuông góc.", tip:"✅ Tích vô hướng = 0 → góc 90°." },
+        { id:23, type:"exercise", difficulty:"medium", text:"Cho hình vuông ABCD cạnh a. Tính \(\overrightarrow{AB}\cdot\overrightarrow{AC}\).", options:["\(a^2\)","\(\frac{a^2}{2}\)","\(a^2\sqrt{2}\)","\(0\)"], correct:0, explanation:"\(\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}\). \(\overrightarrow{AB}\cdot\overrightarrow{AC}=\overrightarrow{AB}\cdot(\overrightarrow{AB}+\overrightarrow{AD})=AB^2+0=a^2\).", tip:"📐 Hình học: AB vuông góc AD nên tích bằng 0." },
+        { id:24, type:"exercise", difficulty:"medium", text:"Cho tam giác đều ABC cạnh a. Tính \(\overrightarrow{AB}\cdot\overrightarrow{BC}\).", options:["\(-\frac{a^2}{2}\)","\(\frac{a^2}{2}\)","\(-\frac{a^2}{2}\)","\(0\)"], correct:0, explanation:"Góc giữa AB và BC là 120° (vì AB hướng từ A→B, BC từ B→C, góc ngoài 120°). Tích = \(a\cdot a\cdot\cos120° = a^2\cdot(-\frac12)=-\frac{a^2}{2}\).", tip:"⚠️ Chú ý góc giữa hai vectơ là góc khi đặt chung gốc." },
+        
+        // ========= BÀI TẬP: KHÓ (5 câu) =========
+        { id:25, type:"exercise", difficulty:"hard", text:"Cho \(|\vec{a}|=1, |\vec{b}|=2, |\vec{a}-2\vec{b}|=3\). Tính \(\vec{a}\cdot\vec{b}\).", options:["\(-1\)","\(1\)","\(0\)","\(2\)"], correct:3, explanation:"\(1+16-4\vec{a}\cdot\vec{b}=9 \Rightarrow 17-4x=9 \Rightarrow x=2\).", tip:"⚡ Phương trình bình phương." },
+        { id:26, type:"exercise", difficulty:"hard", text:"Cho \(\vec{a}=(2, -3, 1), \vec{b}=(1, m, 2)\). Tìm m để \(\vec{a}\perp\vec{b}\).", options:["\(4/3\)","\(-4/3\)","\(2\)","\(-2\)"], correct:0, explanation:"\(\vec{a}\cdot\vec{b}=2\cdot1 + (-3)\cdot m + 1\cdot2 = 2 -3m+2=4-3m=0 \Rightarrow m=4/3\).", tip:"📐 Giải phương trình tích vô hướng bằng 0." },
+        { id:27, type:"exercise", difficulty:"hard", text:"Cho hình thoi ABCD có cạnh a, góc A = 60°. Tính \(\overrightarrow{AB}\cdot\overrightarrow{AD}\).", options:["\(\frac{a^2}{2}\)","\(a^2\)","\(-\frac{a^2}{2}\)","\(0\)"], correct:0, explanation:"Góc giữa AB và AD là 60° nên tích = \(a\cdot a\cdot\cos60° = a^2\cdot\frac12 = \frac{a^2}{2}\).", tip:"💎 Hình thoi: các cạnh bằng nhau, góc A = góc giữa hai vectơ." },
+        { id:28, type:"exercise", difficulty:"hard", text:"Cho \(\vec{a},\vec{b}\) thỏa mãn \(|\vec{a}|=2, |\vec{b}|=3, |\vec{a}+\vec{b}|=4\). Tính \(|\vec{a}-\vec{b}|\).", options:["\(\sqrt{10}\)","\(\sqrt{14}\)","\(\sqrt{18}\)","\(4\)"], correct:0, explanation:"\(|\vec{a}+\vec{b}|^2=4+9+2\vec{a}\cdot\vec{b}=16 \Rightarrow 2\vec{a}\cdot\vec{b}=3 \Rightarrow \vec{a}\cdot\vec{b}=1.5\). Khi đó \(|\vec{a}-\vec{b}|^2=4+9-2\cdot1.5=13-3=10 \Rightarrow |\vec{a}-\vec{b}|=\sqrt{10}\).", tip:"📐 Dùng hệ thức hình bình hành." },
+        { id:29, type:"exercise", difficulty:"hard", text:"Cho tam giác ABC vuông tại A, AB=3, AC=4. Tính \(\overrightarrow{AB}\cdot\overrightarrow{BC}\).", options:["\(-9\)","\(9\)","\(0\)","\(12\)"], correct:0, explanation:"\(\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}\). \(\overrightarrow{AB}\cdot\overrightarrow{BC}=\overrightarrow{AB}\cdot\overrightarrow{AC} - \overrightarrow{AB}^2 = 0 - 9 = -9\).", tip:"🧩 Phân tích vectơ và sử dụng vuông góc." }
+    ];
+
+    // Kiểm tra đủ 30 câu
+    if (questionsData.length !== 30) console.warn("Số câu không đúng 30!");
+
+    let userAnswers = new Array(30).fill(null);
+
+    function computeScore() {
+        let correctCount = 0;
+        for (let i = 0; i < questionsData.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questionsData[i].correct) {
+                correctCount++;
+            }
+        }
+        document.getElementById("scoreCount").innerText = correctCount;
+    }
+
+    async function refreshMath() {
+        if (window.MathJax) {
+            await MathJax.typesetPromise();
+        }
+    }
+
+    async function applyFeedbackAndHighlight(qid) {
+        const q = questionsData[qid];
+        const selected = userAnswers[qid];
+        const isCorrect = (selected !== null && selected === q.correct);
+        const optionsDiv = document.getElementById(`options-${qid}`);
+        if (optionsDiv) {
+            const optionDivs = optionsDiv.querySelectorAll('.option');
+            optionDivs.forEach((div, idx) => {
+                div.classList.remove('correct-highlight', 'wrong-highlight');
+                if (selected !== null && idx === selected) {
+                    if (isCorrect) div.classList.add('correct-highlight');
+                    else div.classList.add('wrong-highlight');
+                }
+            });
+        }
+        const feedbackDiv = document.getElementById(`feedback-${qid}`);
+        if (selected !== null && feedbackDiv) {
+            const correctLetter = String.fromCharCode(65 + q.correct);
+            const correctAnswerText = q.options[q.correct];
+            const statusText = isCorrect ? "✅ ĐÚNG!" : "❌ SAI!";
+            feedbackDiv.style.display = "block";
+            feedbackDiv.className = `feedback ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
+            feedbackDiv.innerHTML = `
+                <p><strong>${statusText}</strong> &nbsp; 📌 Đáp án đúng: ${correctLetter}. ${correctAnswerText}</p>
+                <div class="explanation"><strong>📖 Giải thích:</strong> ${q.explanation}</div>
+                <div class="tip"><strong>⚡ Mẹo nhanh:</strong> ${q.tip}</div>
+            `;
+            await refreshMath();
+        } else if (feedbackDiv) {
+            feedbackDiv.style.display = "none";
+        }
+    }
+
+    async function handleAnswer(qid, selectedIdx) {
+        userAnswers[qid] = selectedIdx;
+        await applyFeedbackAndHighlight(qid);
+        computeScore();
+        await refreshMath();
+    }
+
+    async function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+        for (let idx = 0; idx < questionsData.length; idx++) {
+            const q = questionsData[idx];
+            const card = document.createElement("div");
+            card.className = "question-card";
+            const badgeType = q.type === "theory" ? "badge-theory" : "badge-exercise";
+            const difficultyClass = q.difficulty === "easy" ? "badge-easy" : (q.difficulty === "medium" ? "badge-medium" : "badge-hard");
+            const difficultyText = q.difficulty === "easy" ? "Dễ" : (q.difficulty === "medium" ? "Trung bình" : "Khó");
+            const typeText = q.type === "theory" ? "📘 Lý thuyết" : "📝 Bài tập";
+            
+            card.innerHTML = `
+                <div class="question-title">
+                    <span class="badge ${badgeType}">${typeText}</span>
+                    <span class="badge ${difficultyClass}">${difficultyText}</span>
+                    <span style="font-weight:500;">Câu ${idx+1}</span>
+                </div>
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="options-${idx}"></div>
+                <div class="feedback" id="feedback-${idx}" style="display:none;"></div>
+            `;
+            container.appendChild(card);
+            const optionsDiv = document.getElementById(`options-${idx}`);
+            q.options.forEach((opt, optIdx) => {
+                const optionDiv = document.createElement("div");
+                optionDiv.className = "option";
+                const radioId = `q${idx}_opt${optIdx}`;
+                optionDiv.innerHTML = `
+                    <input type="radio" name="q${idx}" id="${radioId}" value="${optIdx}">
+                    <label for="${radioId}" class="option-text">${opt}</label>
+                `;
+                optionsDiv.appendChild(optionDiv);
+                const radio = optionDiv.querySelector('input');
+                radio.addEventListener('change', async (e) => {
+                    if (radio.checked) {
+                        await handleAnswer(idx, optIdx);
+                    }
+                });
+            });
+            if (userAnswers[idx] !== null) {
+                const radioToCheck = document.querySelector(`input[name="q${idx}"][value="${userAnswers[idx]}"]`);
+                if (radioToCheck) radioToCheck.checked = true;
+                await applyFeedbackAndHighlight(idx);
+            }
+        }
+        await refreshMath();
+        computeScore();
+    }
+
+    async function resetAll() {
+        userAnswers.fill(null);
+        for (let i = 0; i < questionsData.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(r => r.checked = false);
+            const fb = document.getElementById(`feedback-${i}`);
+            if (fb) fb.style.display = "none";
+            const optsDiv = document.getElementById(`options-${i}`);
+            if (optsDiv) {
+                const opts = optsDiv.querySelectorAll('.option');
+                opts.forEach(opt => opt.classList.remove('correct-highlight', 'wrong-highlight'));
+            }
+        }
+        computeScore();
+        await refreshMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+        await renderQuestions();
+        document.getElementById("resetAllBtn").addEventListener("click", resetAll);
+        document.getElementById("totalCount").innerText = questionsData.length;
+    });
+</script>
+</body>
+</html>
